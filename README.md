@@ -26,7 +26,7 @@
 |-----------|-------|
 | Escenarios definidos | 7 |
 | Escenarios automatizados | 6 |
-| Escenario documentado/manual | 1 (`CP-07`) |
+| Escenario diferido a siguiente iteracion | 1 (`CP-07`) |
 | Framework | Playwright |
 | Entregable automatico | Excel `.xlsx` |
 
@@ -37,7 +37,7 @@
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Artefactos principales](#artefactos-principales)
 - [Puesta en marcha](#puesta-en-marcha)
-- [Nota sobre CP-07](#nota-sobre-cp-07)
+- [Criterio de cobertura](#criterio-de-cobertura)
 
 ## Alcance del proyecto
 
@@ -64,7 +64,7 @@ Recursos clave:
 | CP-04 | Bonos de regalo | Automatizado | Suite Playwright |
 | CP-05 | Formulario PQRS | Automatizado | Suite Playwright |
 | CP-06 | Registro de usuario | Automatizado | Suite Playwright |
-| CP-07 | Edicion de datos del usuario | Documentado / manual | Plan de pruebas y sustentacion |
+| CP-07 | Edicion de datos del usuario | Documentado / siguiente iteracion | Plan de pruebas y sustentacion |
 
 ## Estructura del proyecto
 
@@ -135,15 +135,15 @@ npx.cmd playwright show-report
 npm.cmd run deliverable
 ```
 
-## Nota sobre CP-07
+## Criterio de cobertura
 
-`CP-07` no se deja como prueba fallida. El escenario forma parte del alcance y queda documentado en Gherkin, pero en esta iteracion se maneja como ejecucion manual controlada. La razon es pragmatica: el challenge exige automatizar al menos cinco escenarios y la suite ya deja seis escenarios estables en verde sobre produccion.
+La automatizacion se priorizo sobre flujos con alto valor funcional y comportamiento estable sobre el entorno productivo. Con ese criterio, la suite cubre seis recorridos E2E operativos y deja `CP-07` especificado funcionalmente, con trazabilidad en Gherkin y en el plan de pruebas, para una siguiente iteracion de automatizacion.
 
-Para la sustentacion, la explicacion recomendada es:
+Este enfoque permite presentar una base de pruebas confiable, demostrable y alineada con el minimo solicitado en la prueba tecnica.
 
-- El escenario esta contemplado funcionalmente.
-- La automatizacion priorizo estabilidad sobre el sitio real.
-- La cobertura minima exigida por la prueba queda superada.
+- Cobertura funcional documentada para los siete escenarios definidos.
+- Seis automatizaciones E2E ejecutables y verificadas.
+- Un flujo identificado para ampliacion posterior de cobertura automatizada.
 
 ## Personalizacion de la URL del repo
 
