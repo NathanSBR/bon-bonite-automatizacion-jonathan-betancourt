@@ -1,0 +1,17 @@
+{
+  "name": "bon-bonite-automatizacion-jonathan-betancourt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Caso practico de automatizacion para Bon-bonite con Playwright y entregable XLSX.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "deliverable": "node scripts/generate-deliverable.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2",
+    "exceljs": "^4.4.0"
+  }
+}
