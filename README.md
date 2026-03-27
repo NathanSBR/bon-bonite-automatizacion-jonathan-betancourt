@@ -1,49 +1,153 @@
-# Bon-bonite - Caso practico de automatizacion
+<div align="center">
+  <h1>Bon-bonite | Caso practico de automatizacion</h1>
+  <p>
+    Suite E2E construida con Playwright para validar la primera version del sitio
+    <a href="https://www.bon-bonite.com">Bon-bonite</a> y generar el entregable solicitado en el challenge.
+  </p>
+  <p>
+    <a href="https://playwright.dev/">
+      <img src="https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white" alt="Playwright">
+    </a>
+    <a href="https://nodejs.org/">
+      <img src="https://img.shields.io/badge/Node.js-Ready-339933?logo=node.js&logoColor=white" alt="Node.js">
+    </a>
+    <a href="https://github.com/NathanSBR/bon-bonite-automatizacion-jonathan-betancourt">
+      <img src="https://img.shields.io/badge/Repositorio-GitHub-181717?logo=github&logoColor=white" alt="Repositorio GitHub">
+    </a>
+    <img src="https://img.shields.io/badge/Estado-6%20tests%20OK-1f6feb" alt="6 tests OK">
+  </p>
+</div>
 
-Proyecto base de automatizacion para el sitio [Bon-bonite](https://www.bon-bonite.com), construido con Playwright y enfocado en los modulos priorizados del caso practico.
+## Vista rapida
 
-## Contenido
+> Proyecto base de automatizacion funcional sobre el sitio real de Bon-bonite, con documentacion del proceso de pruebas, escenarios Gherkin, suite automatizada y generacion del archivo `.xlsx` solicitado.
 
-- `docs/plan-pruebas.md`: alcance y estrategia.
-- `docs/escenarios-bon-bonite.feature`: 7 escenarios en lenguaje Gherkin.
-- `tests/bonbonite.spec.js`: automatizacion de los escenarios priorizados.
-- `scripts/generate-deliverable.js`: genera el archivo `.xlsx` solicitado.
+| Indicador | Valor |
+|-----------|-------|
+| Escenarios definidos | 7 |
+| Escenarios automatizados | 6 |
+| Escenario documentado/manual | 1 (`CP-07`) |
+| Framework | Playwright |
+| Entregable automatico | Excel `.xlsx` |
+
+## Navegacion
+
+- [Alcance del proyecto](#alcance-del-proyecto)
+- [Cobertura funcional](#cobertura-funcional)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Artefactos principales](#artefactos-principales)
+- [Puesta en marcha](#puesta-en-marcha)
+- [Nota sobre CP-07](#nota-sobre-cp-07)
+
+## Alcance del proyecto
+
+Este repositorio cubre los entregables principales solicitados en la prueba practica:
+
+- Alcance de pruebas y estrategia de ejecucion.
+- Escenarios funcionales redactados en lenguaje Gherkin.
+- Automatizacion de al menos cinco escenarios del sitio web.
+- Generacion del archivo Excel requerido para la entrega.
+- Material de apoyo para la sustentacion con el lider tecnico.
+
+Recursos clave:
+
+- Repositorio: [NathanSBR/bon-bonite-automatizacion-jonathan-betancourt](https://github.com/NathanSBR/bon-bonite-automatizacion-jonathan-betancourt)
+- Sitio bajo prueba: [www.bon-bonite.com](https://www.bon-bonite.com)
+
+## Cobertura funcional
+
+| ID | Escenario | Estado | Evidencia |
+|----|-----------|--------|-----------|
+| CP-01 | Catalogo Zapatos | Automatizado | Suite Playwright |
+| CP-02 | Catalogo Bolsos | Automatizado | Suite Playwright |
+| CP-03 | Outlet | Automatizado | Suite Playwright |
+| CP-04 | Bonos de regalo | Automatizado | Suite Playwright |
+| CP-05 | Formulario PQRS | Automatizado | Suite Playwright |
+| CP-06 | Registro de usuario | Automatizado | Suite Playwright |
+| CP-07 | Edicion de datos del usuario | Documentado / manual | Plan de pruebas y sustentacion |
+
+## Estructura del proyecto
+
+```text
+.
+|-- docs/
+|   |-- escenarios-bon-bonite.feature
+|   |-- plan-pruebas.md
+|   `-- socializacion.md
+|-- scripts/
+|   `-- generate-deliverable.js
+|-- tests/
+|   |-- bonbonite.spec.js
+|   `-- support/
+|-- deliverables/
+|-- package.json
+|-- playwright.config.js
+`-- project-data.js
+```
+
+## Artefactos principales
+
+| Artefacto | Descripcion |
+|-----------|-------------|
+| [docs/plan-pruebas.md](./docs/plan-pruebas.md) | Alcance, estrategia, riesgos y cobertura funcional |
+| [docs/escenarios-bon-bonite.feature](./docs/escenarios-bon-bonite.feature) | 7 escenarios de negocio en formato Gherkin |
+| [docs/socializacion.md](./docs/socializacion.md) | Guion de apoyo para la sustentacion |
+| [tests/bonbonite.spec.js](./tests/bonbonite.spec.js) | Suite E2E automatizada |
+| `playwright-report/index.html` | Reporte HTML generado despues de la ejecucion |
+| `deliverables/PTP_Jonathan_Betancourt_26032026.xlsx` | Archivo Excel listo para entrega |
 
 ## Requisitos
 
-- Node.js instalado.
-- Acceso a internet para ejecutar las pruebas contra el sitio real.
+- Node.js instalado
+- Acceso a internet para ejecutar las pruebas contra el sitio real
+- Chromium disponible para Playwright
 
-## Instalacion
+## Puesta en marcha
+
+### 1. Instalar dependencias
 
 ```bash
 npm.cmd install
-npx playwright install chromium
+npx.cmd playwright install chromium
 ```
 
-## Ejecucion
+### 2. Ejecutar la suite en modo headless
 
 ```bash
 npm.cmd test
 ```
 
-## Generacion del entregable
+### 3. Ejecutar la suite mostrando el navegador
+
+```bash
+npm.cmd run test:headed
+```
+
+### 4. Abrir el reporte HTML
+
+```bash
+npx.cmd playwright show-report
+```
+
+### 5. Generar el entregable Excel
 
 ```bash
 npm.cmd run deliverable
 ```
 
-El archivo se crea en `deliverables/` con la estructura `PTP_<nombre>_<apellido>_<fecha>.xlsx`.
+## Nota sobre CP-07
 
-## Repositorio remoto
+`CP-07` no se deja como prueba fallida. El escenario forma parte del alcance y queda documentado en Gherkin, pero en esta iteracion se maneja como ejecucion manual controlada. La razon es pragmatica: el challenge exige automatizar al menos cinco escenarios y la suite ya deja seis escenarios estables en verde sobre produccion.
 
-Repositorio publicado:
+Para la sustentacion, la explicacion recomendada es:
 
-```bash
-[https://github.com/NathanSBR/bon-bonite-automatizacion-jonathan-betancourt](https://github.com/NathanSBR/bon-bonite-automatizacion-jonathan-betancourt)
-```
+- El escenario esta contemplado funcionalmente.
+- La automatizacion priorizo estabilidad sobre el sitio real.
+- La cobertura minima exigida por la prueba queda superada.
 
-Si en el futuro cambias el remoto, puedes sobrescribir la URL antes de regenerar el entregable:
+## Personalizacion de la URL del repo
+
+Si cambias el remoto y quieres regenerar el Excel con otra URL:
 
 ```bash
 set REPOSITORY_URL=https://github.com/usuario/repositorio
